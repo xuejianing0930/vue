@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite App</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="loading-container">
+        <div class="loading-spinner">
+          <div class="loading-bar"></div>
+          <div class="loading-bar"></div>
+          <div class="loading-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <input type="text" style="height: 1000px" />
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+      let input = document.querySelector('input')
+
+      // input.oninput = deb(function (e) {
+      //   console.log(e)
+      //   console.log(this.value)
+      // }, 1000)
+
+      // function deb(fun, delay) {
+      //   let timer = null
+
+      //   return function (...args) {
+      //     if (timer !== null) {
+      //       clearTimeout(timer)
+      //     }
+      //     timer = setTimeout(() => {
+      //       fun.apply(this, args)
+      //     }, delay)
+      //   }
+      // }
+
+      input.oninput = throttle(function (e) {
+        console.log('事件对象：', e)
+        console.log('输入值：', this.value)
+      }, 1000)
+
+      function throttle(fun, delay) {
+        let timer = null
+        let lasttime = 0
+        return function (...args) {
+          const now = Date.now()
+          if (now - lasttime > delay) {
+            fun.apply(this, args)
+            lasttime = now
+          }
+        }
+      }
+    </script>
+    <style>
+      .loading-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .loading-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .loading-spinner {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+      }
+
+      .loading-bar {
+        width: 4px;
+        height: 24px;
+        background-color: #498cff;
+        border-radius: 2px;
+        animation: loading-animation 1.2s ease-in-out infinite;
+      }
+
+      .loading-bar:nth-child(1) {
+        animation-delay: 0s;
+      }
+
+      .loading-bar:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .loading-bar:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes loading-animation {
+        0% {
+          opacity: 0.3;
+          transform: scaleY(0.5);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scaleY(1.2);
+        }
+
+        100% {
+          opacity: 0.3;
+          transform: scaleY(0.5);
+        }
+      }
+    </style>
+  </body>
+</html>
